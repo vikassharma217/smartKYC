@@ -1,0 +1,38 @@
+{
+  "company_identification": {
+    "legal_company_name": "Donauhandel OG",
+    "registration_number": "FN 623456b",
+    "legal_form": "Offene Gesellschaft (OG)",
+    "incorporation_date": "6 September 2021",
+    "vat_id": null,
+    "registered_address": "Hernalser Gürtel 18, 1170 Vienna, Austria",
+    "country_of_registration": "Austria"
+  },
+  "business_information": {
+    "primary_business_activity": "Wholesale trade in office and packaging supplies",
+    "company_website": null,
+    "share_capital": null
+  },
+  "management_and_ownership": {
+    "managing_director": "Jonas Berger",
+    "shareholders": [
+      {
+        "name": "Jonas Berger",
+        "ownership_percentage": "60%"
+      },
+      {
+        "name": "Eva Berger",
+        "ownership_percentage": "40%"
+      }
+    ]
+  },
+  "document_review": {
+    "document_name": "COMPANY REGISTRATION INFORMATION",
+    "extraction_successful": true,
+    "missing_or_unclear_information": [
+      "VAT NUMBER",
+      "WEBSITE",
+      "share_capital"
+    ]
+  }
+}
