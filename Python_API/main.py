@@ -3,23 +3,41 @@ import os
 import json
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi import FastAPI, UploadFile, File, HTTPException, Security
+from fastapi.security import APIKeyHeader
 from google import genai
 from google.genai import types
 
-# Load environment variables
-load_dotenv()
+# Load environment variables from this file's directory
+from pathlib import Path
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
-api_key = os.getenv("GEMINI_API_KEY")
+gemini_api_key = os.getenv("GEMINI_API_KEY")
+smartkyc_api_key = os.getenv("SMARTKYC_API_KEY")
 
-if not api_key:
+if not gemini_api_key:
     raise ValueError("GEMINI_API_KEY not found in .env file")
 
+if not smartkyc_api_key:
+    raise ValueError("SMARTKYC_API_KEY not found in .env file")
+
 # Initialise Gemini
-client = genai.Client(api_key=api_key)
+client = genai.Client(api_key=gemini_api_key)
 
 # Create FastAPI application
 app = FastAPI(title="SmartKYC API")
+
+# API authentication
+api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
+
+
+async def verify_api_key(api_key: str = Security(api_key_header)):
+    if not api_key or api_key != smartkyc_api_key:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid or missing API key."
+        )
+    return api_key
 
 
 KYC_PROMPT = """
@@ -71,10 +89,12 @@ def home():
 
 
 @app.post("/extract-kyc")
-async def extract_kyc(file: UploadFile = File(...)):
+async def extract_kyc(
+    file: UploadFile = File(...),
+    api_key: str = Security(verify_api_key)
+):
 
-    # Validate file type
-    if not file.filename.lower().endswith(".pdf"):
+    if not file.filename or not file.filename.lower().endswith(".pdf"):
         raise HTTPException(
             status_code=400,
             detail="Please upload a PDF document."
@@ -89,7 +109,6 @@ async def extract_kyc(file: UploadFile = File(...)):
         )
 
     try:
-        # Send PDF directly to Gemini
         pdf_part = types.Part.from_bytes(
             data=pdf_bytes,
             mime_type="application/pdf"
@@ -103,9 +122,7 @@ async def extract_kyc(file: UploadFile = File(...)):
             )
         )
 
-        # Convert Gemini response into JSON
         extracted_data = json.loads(response.text)
-
         return extracted_data
 
     except Exception as error:

@@ -30,8 +30,8 @@
     "document_name": "COMPANY REGISTRATION INFORMATION",
     "extraction_successful": true,
     "missing_or_unclear_information": [
-      "VAT NUMBER",
-      "WEBSITE",
+      "vat_id",
+      "company_website",
       "share_capital"
     ]
   }
