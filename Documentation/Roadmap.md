@@ -14,17 +14,16 @@
 These features must be completed for the first working version of SmartKYC.
 
 ### 1. KYC Case Initiation
-- [ ] Create a new KYC request.
-- [ ] Capture basic customer/company information.
-- [ ] Generate a unique KYC Case ID.
-- [ ] Save the KYC request.
-- [ ] Display existing KYC cases.
+- [x] Create a new KYC request.
+- [x] Capture basic customer/company information.
+- [x] Generate a unique KYC Case ID.
+- [x] Save the KYC request.
 
 ### 2. Document Upload
-- [ ] Upload scanned PDF documents.
-- [ ] Store uploaded documents.
-- [ ] Associate documents with the relevant KYC Case ID.
-- [ ] Display uploaded document details.
+- [x] Upload scanned PDF documents.
+- [x] Store uploaded documents.
+- [x] Associate documents with the relevant KYC Case ID.
+- [x] Display uploaded document details.
 
 ### 3. AI-Based Document Processing
 - [ ] Configure AI Builder document processing.
