@@ -1,207 +1,110 @@
-# SmartKYC – Solution Architecture
+# SmartKYC – Project Architecture
 
-## 1. Project Overview
+## 1. Overview
 
-SmartKYC is an AI-assisted Know Your Customer (KYC) workflow prototype designed to simplify the collection and review of company information during the KYC process.
+SmartKYC is a small proof of concept built to explore how AI and low-code
+tools can reduce repetitive work during KYC document preparation.
 
-The application allows an employee to upload a company document, extract relevant information using AI, review and correct the extracted data, and generate a final KYC report.
+The idea is simple: an employee uploads a company document, the system
+extracts available information, and the extracted details are brought
+into a KYC questionnaire. The employee can review and correct the
+information before submitting the report.
 
-The prototype combines Microsoft Power Apps, Power Automate, Python, Google Gemini AI and Dropbox.
+This is an independent prototype built with fictional sample company
+documents. It is not connected to Bank Austria systems.
 
-## 2. Architecture Overview
+## 2. Architecture at a glance
 
-The solution consists of four main components:
+The prototype uses four main components:
 
-1. **User Interface – Microsoft Power Apps**
-2. **Workflow Automation – Microsoft Power Automate**
-3. **AI Processing – Python and Google Gemini**
-4. **Document Storage – Dropbox**
+| Component | Purpose |
+|---|---|
+| Power Apps | Employee interface for uploading documents, reviewing extracted information and submitting the report. |
+| Power Automate | Connects the app with Dropbox and handles file transfer and result retrieval. |
+| Dropbox | Stores uploaded documents, processed results and generated reports. |
+| Python and Gemini | Processes the uploaded PDF, extracts relevant information and prepares structured JSON data. |
 
-### Architecture Flow
+## 3. How the components work together
+
+### Step 1 – Document upload
+
+The employee starts a KYC case in Power Apps and uploads a company
+document in PDF format.
+
+A Power Automate flow transfers the uploaded file to the Incoming
+folder in Dropbox.
+
+### Step 2 – Document processing
+
+The Python script checks the Incoming folder and downloads the available
+PDF documents.
+
+It sends the document for analysis using the Gemini API. Gemini extracts
+the available company information, and Python organises the result into
+a structured JSON format.
+
+The processed JSON is saved in Dropbox. The original document is moved
+out of the Incoming folder after processing.
+
+In the current POC, this Python processing step is started manually
+from the local computer.
+
+### Step 3 – Review in Power Apps
+
+The employee uses the Load AI Result action in Power Apps.
+
+A Power Automate flow retrieves the processed result from Dropbox and
+returns the JSON data to the app. The extracted information is then
+displayed in the KYC questionnaire.
+
+The employee can check the information, make corrections and complete
+details that were not available in the source document.
+
+### Step 4 – Final submission
+
+After reviewing the questionnaire, the employee opens the final review
+screen and submits the case.
+
+Power Apps generates a PDF report and sends it through Power Automate.
+The report is saved in the KYC_Reports folder in Dropbox.
+
+## 4. Data flow
+
+The overall flow looks like this:
+
+1. Power Apps – Upload PDF
+2. Power Automate – Transfer file
+3. Dropbox – Store original PDF in Incoming
+4. Python + Gemini – Extract and structure information
+5. Dropbox – Store processed JSON
+6. Power Automate – Retrieve JSON
+7. Power Apps – Display editable questionnaire
+8. Employee – Review and correct information
+9. Power Automate – Save final PDF report in Dropbox
+
+## 5. Dropbox folder structure
+
+The prototype uses the following folder structure:
 
 ```text
-          EMPLOYEE
-              |
-              v
-    +----------------------+
-    |   Microsoft          |
-    |   Power Apps         |
-    |                      |
-    | - Upload PDF         |
-    | - Review KYC data    |
-    | - Edit information   |
-    | - Validate fields    |
-    | - Generate report    |
-    +----------------------+
-              |
-              v
-    +----------------------+
-    |   Power Automate     |
-    |                      |
-    | - Receive document   |
-    | - Save to Dropbox    |
-    | - Retrieve results   |
-    | - Submit final PDF   |
-    +----------------------+
-              |
-              v
-    +----------------------+
-    |       Dropbox        |
-    |                      |
-    | - Incoming           |
-    | - Processed          |
-    | - Archive            |
-    | - KYC_Reports        |
-    +----------------------+
-              |
-              v
-    +----------------------+
-    |   Python Processing  |
-    |                      |
-    | - Read PDF           |
-    | - Call Gemini API    |
-    | - Process JSON       |
-    | - Upload results     |
-    +----------------------+
-              |
-              v
-    +----------------------+
-    |   Google Gemini AI   |
-    |                      |
-    | - Extract company    |
-    |   information        |
-    | - Structure results  |
-    +----------------------+
-```
+/Apps/SmartKYC/
+    Archive/
+    Incoming/
+    Processed/
+    KYC_Reports/
 
-## 3. Application Workflow
+Dropbox is used as file storage in this prototype. It is not being used
+as a production database.
 
-### Step 1 – Initiate KYC Process
 
-The employee opens the SmartKYC application and starts a new KYC process.
+##  6. Important implementation notes
+    - The current document extraction is handled by Python and Gemini.
+    - The Python processing script is manually started. It is not yet an automatic background service.
+    - The Power Apps home screen contains illustrative dashboard figures.Live case reporting has not been implemented.
+    - The final output currently generated by the app is a PDF report.
+    - The prototype uses fictional company documents and sample data only.
 
-A sample company PDF document is uploaded through the Power Apps interface.
-
-### Step 2 – Document Upload
-
-Power Apps calls a Power Automate flow named `SmartKYC_DocProcess`.
-
-The flow receives the uploaded PDF and saves it in the Dropbox `Incoming` folder.
-
-### Step 3 – AI Document Processing
-
-A Python script named `process_dropbox.py` checks the Dropbox Incoming folder for PDF documents.
-
-For each document:
-
-- The Python application downloads the PDF.
-- The document is passed to the extraction script.
-- The extraction script sends the PDF to Google Gemini using its API.
-- Gemini identifies relevant company information and returns structured JSON.
-- The JSON result is uploaded to the Dropbox `Processed` folder.
-- After successful processing and upload, the original PDF is moved to the `Archive` folder.
-
-The processing script is currently started manually for the proof of concept.
-
-### Step 4 – Retrieve Extracted Information
-
-The employee uses the Power Apps interface to load the extraction results.
-
-Power Apps calls another flow named `SmartKYC_GetResult`.
-
-The flow retrieves the corresponding JSON file from Dropbox and returns its contents to Power Apps.
-
-The application parses the JSON and displays the extracted information in the KYC questionnaire.
-
-### Step 5 – Employee Review and Verification
-
-The questionnaire is organised into seven sections:
-
-- A – KYC Case Information
-- B – Company Identification
-- C – Business Information
-- D – Management and Ownership
-- E – Document Review
-- F – Employee Verification
-- G – Internal Case Tracking
-
-Extracted information is automatically populated where available.
-
-The employee can review and edit the information, complete missing fields and update verification details.
-
-Mandatory-field validation helps ensure that required information is completed before proceeding.
-
-### Step 6 – Final Review and Report Generation
-
-After completing the questionnaire, the employee is taken to a final review screen.
-
-All seven sections are displayed together on one scrollable page.
-
-The employee can review the information before submission.
-
-Power Apps uses its PDF function to generate a PDF report from the final review screen.
-
-### Step 7 – Report Submission
-
-Power Apps calls the `SmartKYC_SubmitKYC` Power Automate flow.
-
-The flow receives the generated PDF and saves it in the Dropbox `KYC_Reports` folder.
-
-The final KYC report is therefore available as a stored document.
-
-## 4. Technology Stack
-
-| Component | Technology | Purpose |
-|---|---|---|
-| Frontend | Microsoft Power Apps | Employee interface and KYC questionnaire |
-| Workflow automation | Microsoft Power Automate | Document transfer and report submission |
-| Backend processing | Python | PDF processing and integration logic |
-| AI model | Google Gemini API | Company information extraction |
-| File storage | Dropbox | Store uploaded documents, JSON results and final reports |
-| API framework | FastAPI | Expose the Python extraction service for API-based processing |
-| Development tools | VS Code, Git and GitHub | Development and source-code management |
-
-## 5. Document Storage Structure
-
-The Dropbox application folder contains the following folders:
-
-| Folder | Purpose |
-|---|---|
-| Incoming | Uploaded company PDF documents awaiting processing |
-| Processed | JSON files containing extracted KYC information |
-| Archive | Original documents moved after successful processing |
-| KYC_Reports | Final KYC reports generated by Power Apps |
-
-## 6. Current Implementation Scope
-
-The current prototype demonstrates:
-
-- PDF document upload.
-- AI-based extraction of company information.
-- Structured JSON output.
-- Integration between Power Apps, Power Automate, Python and Dropbox.
-- Automatic population of KYC questionnaire fields.
-- Employee editing and verification.
-- Mandatory-field validation.
-- Final review of all questionnaire sections.
-- PDF report generation and submission to Dropbox.
-
-## 7. Future Enhancements
-
-The following capabilities are outside the current proof-of-concept scope but could be considered in a future implementation:
-
-- Automatic document-processing triggers instead of manual script execution.
-- Centralised database for storing and tracking KYC cases.
-- Automatic case assignment based on employee availability.
-- Live dashboard and reporting using Power BI.
-- Improved error handling and retry mechanisms.
-- Secure enterprise authentication and access management.
-- Production-grade API security and monitoring.
-
-## 8. Conclusion
-
-SmartKYC demonstrates how AI and low-code technologies can be combined to simplify a business compliance workflow.
-
-The prototype connects document upload, AI-based information extraction, employee verification and final report generation into one integrated process.
-
-It demonstrates a practical approach to reducing manual data entry while keeping an employee involved in reviewing and validating the extracted information.
+The architecture is intended to demonstrate the basic workflow.
+A production solution would need proper banking data connections,
+security controls, integration design and approval from the bank's
+technical and compliance teams.
