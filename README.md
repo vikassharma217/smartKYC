@@ -1,84 +1,91 @@
-# SmartKYC – AI-Powered KYC Automation
-
-An AI-powered application to simplify corporate KYC form preparation using Microsoft Power Platform.
-
+# SmartKYC – AI-Assisted KYC Document Processing
 
 ## 1. Project Overview
 
-SmartKYC is a small prototype application designed to automate the initial preparation of corporate Know Your Customer (KYC) forms.
+SmartKYC is a proof of concept exploring how AI and low-code technologies can simplify the preparation of corporate KYC questionnaires.
 
-The application uses AI to extract customer information from uploaded documents and automatically populate a standardised KYC form.
+The idea is to reduce repetitive manual data entry by extracting company information from uploaded documents and using it to pre-fill a KYC questionnaire.
 
-It also includes a simple employee assignment and verification process to handle missing or incorrect information.
-
-The project is being developed using Microsoft Power Platform as a practical learning and portfolio project.
+The prototype was developed around the KYC automation use case presented by Bank Austria as an independent portfolio project.
 
 ## 2. Business Problem
 
-Preparing KYC questionnaires often involves manually reading customer documents and entering the same information into standardised forms.
+Preparing corporate KYC questionnaires often involves manually reviewing company documents and entering information that may already be available.
 
-This process can be time-consuming and may result in manual data-entry errors.
+This takes time and can lead to repeated data entry and mistakes.
 
-SmartKYC aims to reduce this effort through document processing, form automation and employee-assisted verification.
+SmartKYC explores how document processing and workflow automation can help employees prepare these questionnaires more efficiently, while keeping employee review and verification as part of the process.
 
-## 3. Project Workflow
+## 3. Implemented Workflow
 
-The proposed application will follow this workflow:
+The current prototype demonstrates the following process:
 
-1. **Initiate KYC:** Create a new KYC request and enter basic customer details.
-2. **Upload Documents:** Upload a scanned PDF containing customer or company information.
-3. **AI Data Extraction:** Use AI Builder to extract relevant information from the uploaded document.
-4. **Automatic Form Filling:** Populate available information into a sample KYC questionnaire.
-5. **Employee Assignment:** Automatically assign the KYC case to an available employee.
-6. **Verification:** Employee reviews extracted information, corrects errors and fills in missing details.
-7. **Case Completion:** Update the case status after verification.
-8. **Reporting:** Display KYC processing information through a Power BI dashboard.
+1. **Initiate KYC:** Start a new KYC process through the Power Apps interface.
+2. **Document Upload:** Upload a fictional company document in PDF format.
+3. **Document Processing:** Python and Gemini extract relevant company information from the document.
+4. **Structured Data:** Extracted information is organised into JSON format.
+5. **KYC Form Filling:** The processed information is retrieved and displayed in the Power Apps questionnaire.
+6. **Employee Review:** Review, correct and complete the extracted information.
+7. **Final Submission:** Generate a PDF report and save it in Dropbox.
+
+**Note:** The Python document-processing step is manually triggered in the current POC.
 
 ## 4. Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Power Apps | Application frontend and user interface |
-| AI Builder | Document processing and information extraction |
-| Power Automate | Workflow automation and employee assignment |
-| SharePoint / Dataverse | Store KYC cases and extracted information |
-| Power BI | Reporting and dashboard |
+| Microsoft Power Apps | Employee interface and KYC questionnaire |
+| Microsoft Power Automate | File transfer, result retrieval and report submission |
+| Python | Document processing and data handling |
+| Google Gemini API | AI-based document information extraction |
+| Dropbox | File storage for documents, results and reports |
+| JSON | Structured data exchange |
 
-## 5. Key Features
+## 5. Key Features Demonstrated
 
-- Create and manage KYC requests.
-- Upload scanned PDF documents.
-- AI-powered information extraction.
-- Automatic KYC form population.
-- Highlight missing information.
-- Assign cases to employees.
-- Employee verification and manual corrections.
-- Track case status.
-- Notify assigned employees.
-- Monitor processing through a Power BI dashboard.
+- Company document upload through Power Apps.
+- AI-assisted information extraction from PDF documents.
+- Structured JSON data generation.
+- Automatic population of available KYC fields.
+- Employee review and manual correction.
+- Validation of required questionnaire fields.
+- Final review before submission.
+- PDF report generation and storage in Dropbox.
 
-## 6. Expected Application Screens
+## 6. Project Structure
 
-The application will initially include:
+- `Documentation/` – Architecture, setup guide and future scope.
+- `Python_API/` – Python scripts for document processing and API connections.
+- `PowerApps/` – Application screenshots and related materials.
+- `Assets/` – Project assets and sample documents.
 
-1. Home / Dashboard Screen
-2. New KYC Request Screen
-3. Document Upload Screen
-4. AI-Extracted Information Screen
-5. KYC Form Review Screen
-6. Employee Case Management Screen
+## 7. Future Improvements
 
+The prototype can be extended further to support the actual business requirements, including:
 
-## 8. Expected Outcome
+- Integration with approved core banking systems and existing customer data.
+- Automatic selection of the appropriate KYC questionnaire.
+- Improved extraction from different document formats and layouts.
+- Generation of editable KYC questionnaires.
+- Automated document-processing triggers.
+- Live case tracking, reporting and monitoring.
+- Stronger security, access control and audit capabilities.
 
-A working prototype demonstrating the following process:
+Further details are available in [Future Scope](Documentation/FutureScope.md).
 
-**Upload Document → AI Data Extraction → Automatic KYC Form Filling → Employee Assignment → Verification → Completion**
+## 8. Project Documentation
 
-The objective is to demonstrate how Microsoft Power Platform can be used to simplify a manual business process through AI and workflow automation.
+- [Architecture](Documentation/Architecture.md)
+- [Setup Guide](Documentation/SetupGuide.md)
+- [Future Scope](Documentation/FutureScope.md)
 
-The project will use synthetic customer information and sample documents. No confidential banking or real customer information will be used.
+## 9. Project Demonstration
 
----
+- **Demo Video:** https://drive.google.com/file/d/1sjWnnBEglpVDwggYhEAycyepWSb1XeyX/view?usp=drive_link
+- **Project Presentation:** https://drive.google.com/file/d/13Oc9IcUQS9nduTAgyIP644iuGMa9Fbv6/view?usp=drive_link
 
-**Built with Microsoft Power Platform**
+## 10. Disclaimer
+
+This is an independently developed portfolio proof of concept, not offically corelated to any Banking system.
+
+All sample company information and documents used in the project are fictional. No real customer or confidential banking information is used.
