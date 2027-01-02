@@ -1,27 +1,26 @@
 {
   "company_identification": {
-    "legal_company_name": "GreenBridge Logistics GmbH",
-    "registration_number": "FN 634567c",
-    "legal_form": "Limited liability company (GmbH)",
-    "incorporation_date": "22 June 2016",
-    "vat_id": "ATU79234567",
-    "registered_address": "Industriestrasse 7, 4020 Linz, Austria",
+    "legal_company_name": "Alpenblick Technik GmbH",
+    "registration_number": "FN 612345a",
+    "legal_form": "Gesellschaft mit beschränkter Haftung (GmbH)",
+    "incorporation_date": "14 March 2018",
+    "vat_id": "ATU78123456",
+    "registered_address": "Wiedner Hauptstrasse 24, 1040 Vienna, Austria",
     "country_of_registration": "Austria"
   },
   "business_information": {
-    "primary_business_activity": "Domestic and international freight coordination",
-    "company_website": null,
-    "share_capital": "EUR 50,000"
+    "primary_business_activity": "Development and maintenance of industrial measurement systems",
+    "company_website": "www.alpenblick-technik.example",
+    "share_capital": "EUR 35,000"
   },
   "management_and_ownership": {
-    "managing_director": "Lukas Hofer",
+    "managing_director": "Miriam Leitner",
     "shareholders": []
   },
   "document_review": {
-    "document_name": "BUSINESS REGISTRATION - COMPANY PROFILE",
+    "document_name": "AUSTRIAN COMPANY REGISTER - EXTRACT",
     "extraction_successful": true,
     "missing_or_unclear_information": [
-      "company_website",
       "shareholders"
     ]
   }
